@@ -1,48 +1,48 @@
 {
   "default": {
-    "siteName": "Emmie's Tuition Center",
-    "tagline": "Customized Learning. Better Results.",
+    "siteName": "Ascendia AI",
+    "tagline": "Learn AI. Build the Future.",
 
-    "primaryColor": "#f4c400",
+    "primaryColor": "#234932",
     "theme": "schoolAcademic",
 
     "logo": "/logo.png",
-    "students": "500+",
+    "students": "1000+",
 
     "colors": {
-      "primary": "#005fb8",
-      "accent": "#f4c400"
+      "primary": "#0047c6",
+      "accent": "#06b6d4"
     },
 
     "hero": {
-      "title": "Online Tuition for Class 1 - 12",
-      "subtitle": "A customised learning experience with dedicated one-to-one guidance for better clarity, confidence, and academic results.",
-      "image": "/hero.jpeg",
+      "title": "AI & Future Skills Learning Platform",
+      "subtitle": "Master Artificial Intelligence, automation, coding, and future-ready digital skills through practical, industry-focused learning programs.",
+      "image": "/hero.png",
 
       "bunnyVideoId": "",
-      "poster": "/preview.jpeg"
+      "poster": "/hero.png"
     },
 
     "preview": {
-      "badge": "Online Tuition Center",
-      "title": "Personalized academic support for every student",
-      "highlight": "CBSE • ICSE • IB • IGCSE • STATE",
-      "description": "Emmie's Tuition Center offers expert online tuition for students from Class 1 to 12 across State, CBSE, ICSE, IB, and IGCSE syllabus. We provide one-to-one learning support, flexible timings, and experienced faculty to help students improve understanding and achieve better academic performance.",
+      "badge": "AI Learning Platform",
+      "title": "Practical AI education for students and professionals",
+      "highlight": "AI • Automation • Coding • Digital Skills",
+      "description": "Ascendia AI provides modern learning programs focused on Artificial Intelligence, automation tools, coding, and future-ready technology skills. Our platform combines practical training, real-world projects, and expert mentorship to help learners stay ahead in the AI-driven world.",
 
       "bunnyVideoId": "",
       "libraryId": "",
-      "poster": "/preview.jpeg",
+      "poster": "/logo.png",
 
       "videoUrl": "",
 
       "perks": [
         {
-          "value": "ONE-TO-ONE",
-          "label": "Dedicated Personal Guidance"
+          "value": "PROJECT-BASED",
+          "label": "Hands-On Practical Learning"
         },
         {
-          "value": "ALL SYLLABUS",
-          "label": "State, CBSE, ICSE, IB & IGCSE Support"
+          "value": "FUTURE READY",
+          "label": "AI & Emerging Technology Skills"
         }
       ]
     },
@@ -50,68 +50,66 @@
     "pricingInfo": {
       "title": "Program Information",
       "items": [
-        "Online tuition for Class 1 to 12",
-        "One-to-one personalised learning",
-        "State, CBSE, ICSE, IB & IGCSE syllabus",
-        "Flexible and affordable fee structure",
-        "Expert teachers with student-focused teaching methods"
+        "Artificial Intelligence & automation training",
+        "Coding and future-tech skill development",
+        "Hands-on practical projects",
+        "Flexible online learning programs",
+        "Industry-focused mentorship and guidance"
       ]
     },
 
     "schedule": {
-      "title": "Class Format",
+      "title": "Learning Format",
       "details": [
-        "Live online classes",
-        "Flexible class timings",
-        "One-to-one sessions available",
-        "Regular revision and doubt-clearing support",
-        "Customised learning plans based on student needs"
+        "Live online sessions",
+        "Recorded learning resources",
+        "Project-based assignments",
+        "Mentorship and doubt-clearing support",
+        "Flexible learning schedules"
       ]
     },
 
     "features": [
-      "Dedicated one-to-one tuition",
-      "Experienced and supportive faculty",
-      "Flexible learning schedules",
-      "Affordable tuition programs",
-      "All major syllabus coverage",
-      "Focused academic improvement and clarity"
+      "Practical AI skill development",
+      "Industry-focused learning approach",
+      "Hands-on real-world projects",
+      "Flexible online programs",
+      "Expert mentors and trainers",
+      "Career-oriented technology education"
     ],
 
     "courses": {
       "categories": [
         {
-          "title": "Primary School",
+          "title": "Artificial Intelligence",
           "items": [
-            "Class 1 - 5 All Subjects",
-            "Foundation Learning",
-            "Language Development"
+            "Introduction to AI",
+            "Machine Learning Basics",
+            "Generative AI Tools"
           ]
         },
         {
-          "title": "Middle School",
+          "title": "Coding & Development",
           "items": [
-            "Class 6 - 8 All Subjects",
-            "Mathematics & Science Support",
-            "Exam Preparation"
+            "Python Programming",
+            "Web Development",
+            "Automation Projects"
           ]
         },
         {
-          "title": "High School & Higher Secondary",
+          "title": "Future Skills",
           "items": [
-            "Class 9 - 12 Tuition",
-            "Board Exam Preparation",
-            "Advanced Subject Coaching"
+            "Prompt Engineering",
+            "Digital Productivity Tools",
+            "AI-Powered Workflows"
           ]
         },
         {
-          "title": "Syllabus Covered",
+          "title": "Professional Growth",
           "items": [
-            "State Syllabus",
-            "CBSE",
-            "ICSE",
-            "IB",
-            "IGCSE"
+            "Portfolio Projects",
+            "Career Guidance",
+            "Practical Tech Training"
           ]
         }
       ]
@@ -119,40 +117,57 @@
 
     "team": [
       {
-        "name": "Emmie's Faculty Team",
-        "role": "Expert Tutors",
-        "qualification": "Experienced Subject Specialists",
+        "name": "Ascendia AI Team",
+        "role": "AI Trainers & Mentors",
+        "qualification": "Industry-Focused Technology Experts",
         "image": "/team.jpg"
       }
     ],
 
     "reviews": [
       {
-        "name": "Aisha Rahman",
-        "role": "Parent",
-        "rating": 5,
-        "text": "Very supportive teachers and flexible timings. My child has improved a lot in studies."
-      },
-      {
-        "name": "Nihal Joseph",
+        "name": "Arjun Menon",
         "role": "Student",
         "rating": 5,
-        "text": "The one-to-one classes helped me understand difficult subjects easily."
+        "text": "The practical AI sessions and projects helped me understand modern tools clearly."
       },
       {
-        "name": "Fidha M",
-        "role": "Parent",
+        "name": "Nimra Ashraf",
+        "role": "Learner",
         "rating": 5,
-        "text": "Excellent online tuition center with experienced staff and personal attention."
+        "text": "Very beginner-friendly platform with excellent mentorship and real-world learning."
+      },
+      {
+        "name": "Rahul Thomas",
+        "role": "Professional",
+        "rating": 5,
+        "text": "Ascendia AI helped me improve my AI and automation skills for work and career growth."
       }
     ],
 
     "contact": {
-      "email": "emmiestuitioncenter@gmail.com",
-      "phone": "+91 86068 34949",
-      "whatsapp": "8606834949",
-      "address": "Kerala, India",
-      "supportName": "Emmie's Support Team",
+      "email": "ascendia2026@gmail.com",
+      "phone": "+91 75111 59575",
+      "secondaryPhone": "+91 75111 88807",
+      "whatsapp": "917511159575",
+
+      "address": {
+        "india": [
+          "TC 26/1132-1",
+          "Plamood PMG Road (One Way)",
+          "Pattom P.O., Trivandrum - 695004",
+          "India"
+        ],
+        "slovakia": [
+          "Stromova 23 B",
+          "Bratislava Nove Mesto",
+          "Bratislava 1",
+          "Theressiumgasse 9",
+          "Slovakia, Central Europe"
+        ]
+      },
+
+      "supportName": "Ascendia AI Support",
       "image": "/support.jpg"
     }
   }

@@ -1,101 +1,158 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import {
-  MdNotifications,
-  MdSearch,
   MdPerson,
   MdLogout,
   MdMenu,
+  MdKeyboardArrowDown,
 } from "react-icons/md";
 
 import { useNavigate } from "react-router-dom";
 import { getUser, logout } from "../../shared/auth";
 import { useBranding } from "../../shared/hooks/useBranding";
+
 export default function AdminHeader({ onMenuClick }) {
   const brand = useBranding();
-  const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const user = getUser();
+
+  const [open, setOpen] = useState(false);
+
+  const dropdownRef = useRef(null);
 
   const handleLogout = () => {
     logout();
     navigate("/login");
   };
 
+  // Close dropdown on outside click
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target)
+      ) {
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener(
+        "mousedown",
+        handleClickOutside
+      );
+    };
+  }, []);
+
   return (
-    <header className="h-16 bg-white border-b flex items-center justify-between px-4 md:px-6 shadow-sm">
+    <header className="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-4 md:px-6 sticky top-0 z-40">
 
-      {/* ⭐ LEFT SIDE */}
-      <div className="flex items-center i gap-3">
+      {/* LEFT */}
+      <div className="flex items-center gap-3">
 
-        {/* MOBILE HAMBURGER */}
+        {/* MOBILE MENU */}
         <button
           onClick={onMenuClick}
-          className="md:hidden p-2 rounded hover:bg-gray-100"
-           style={{ background: brand.colors.accent, borderRadius: 4, color: brand.colors.primary }}
+          className="md:hidden h-10 w-10 rounded-xl flex items-center justify-center border border-slate-200 hover:bg-slate-100 transition"
         >
-          <MdMenu size={24} />
+          <MdMenu size={22} />
         </button>
 
-        <h1 className="text-sm md:text-lg font-semibold text-gray-800" style={{ fontSize: 20 }}>
-          {brand.siteName?.toUpperCase() + " Admin" || "ELearn Admin"}
-        </h1>
+        {/* TITLE */}
+        <div className="flex flex-col leading-tight">
+          <h1 className="text-sm md:text-lg font-bold text-slate-800 tracking-tight">
+            {brand.siteName || "Ascendia AI"}
+          </h1>
+
+          <p className="hidden md:block text-xs text-slate-400 font-medium">
+            Administration Panel
+          </p>
+        </div>
       </div>
 
-      {/* ⭐ RIGHT SIDE */}
-      <div className="flex items-center gap-4 md:gap-6 relative">
+      {/* RIGHT */}
+      <div className="relative" ref={dropdownRef}>
 
-        {/* SEARCH */}
-        {/* <div className="hidden md:flex items-center bg-gray-100 px-3 py-2 rounded-lg">
-          <MdSearch size={18} className="text-gray-500" />
-          <input
-            type="text"
-            placeholder="Search..."
-            className="bg-transparent outline-none ml-2 text-sm"
-          />
-        </div> */}
+        {/* PROFILE BUTTON */}
+        <button
+          onClick={() => setOpen(!open)}
+          className="flex items-center gap-3 pl-2 pr-3 py-2 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 transition-all shadow-sm"
+        >
 
-        {/* NOTIFICATIONS */}
-        {/* <button className="relative">
-          <MdNotifications size={22} />
-          <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs px-1.5 rounded-full">
-            3
-          </span>
-        </button> */}
-
-        {/* PROFILE */}
-        <div className="relative">
-          <button
-            onClick={() => setOpen(!open)}
-            className="flex items-center gap-2"
-             style={{ background: brand.colors.accent, borderRadius: 4, color: brand.colors.primary }}
+          {/* AVATAR */}
+          <div
+            className="h-10 w-10 rounded-xl flex items-center justify-center text-white font-bold text-sm shadow-sm"
+            style={{
+              background: brand.colors.primary,
+            }}
           >
-            <MdPerson size={22} />
-            <span className="hidden sm:inline text-sm font-medium">
-              {user?.name || "Admin"}
-            </span>
-          </button>
+            {(user?.name || "A")
+              .charAt(0)
+              .toUpperCase()}
+          </div>
 
-          {open && (
-            <div className="absolute right-0 mt-3 w-44 bg-white/80 text-black border rounded-lg shadow-lg z-50">
+          {/* USER INFO */}
+          <div className="hidden sm:flex flex-col items-start leading-tight">
+
+            <span className="text-sm font-semibold text-slate-800">
+              {user?.name || "Administrator"}
+            </span>
+
+            <span className="text-xs text-slate-400 uppercase tracking-wide">
+              Admin Access
+            </span>
+          </div>
+
+          <MdKeyboardArrowDown
+            size={20}
+            className={`text-slate-500 transition-transform duration-200 ${
+              open ? "rotate-180" : ""
+            }`}
+          />
+        </button>
+
+        {/* DROPDOWN */}
+        {open && (
+          <div className="absolute right-0 mt-3 w-56 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-100">
+
+            {/* USER SECTION */}
+            <div className="px-4 py-4 border-b border-slate-100 bg-slate-50">
+
+              <p className="font-semibold text-slate-800 text-sm">
+                {user?.name || "Administrator"}
+              </p>
+
+              <p className="text-xs text-slate-500 mt-1">
+                {user?.email || "Admin Access"}
+              </p>
+            </div>
+
+            {/* MENU ITEMS */}
+            <div className="p-2">
+
               <button
-                onClick={() => navigate("/admin/settings")}
-                className="w-full text-left px-4 py-2 hover:bg-gray-100 text-sm"
-               >
-                <MdPerson size={18} className="inline mr-2" />
-                Profile
+                onClick={() => {
+                  setOpen(false);
+                  navigate("/admin/settings");
+                }}
+                className="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 transition"
+              >
+                <MdPerson size={18} />
+                Profile Settings
               </button>
 
               <button
                 onClick={handleLogout}
-                className="w-full text-left px-4 py-2 hover:bg-gray-100 text-sm flex items-center gap-2"
+                className="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium text-red-600 hover:bg-red-50 transition"
               >
                 <MdLogout size={18} />
                 Logout
               </button>
-            </div>
-          )}
-        </div>
 
+            </div>
+          </div>
+        )}
       </div>
     </header>
   );

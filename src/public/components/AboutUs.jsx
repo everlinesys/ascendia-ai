@@ -1,234 +1,259 @@
 import React from "react";
 import {
-  Instagram,
-  MessageCircle,
-  BookOpen,
-  Star,
+  Brain,
+  Cpu,
   GraduationCap,
+  Rocket,
   CheckCircle2,
+  Globe2,
+  Briefcase,
+  Code2,
 } from "lucide-react";
 import { MdWhatsapp } from "react-icons/md";
 
 export default function About() {
-  const instagramUrl = "https://instagram.com/emmiestuitioncenter/";
-  const whatsappUrl = "https://wa.me/918606834949";
+  const whatsappUrl = "https://wa.me/917511159575";
 
   return (
-    <div className="bg-[#f5f5f5] text-slate-900 min-h-screen py-0 my-0">
+    <div className="bg-[#f7f8fc] text-slate-900 min-h-screen overflow-hidden">
 
-      {/* HERO SECTION */}
-      <section className="relative bg-gradient-to-br from-[#0f172a] via-[#0b3b7a] to-[#111827] text-white py-24 px-6 overflow-hidden px-5 md:px-16">
-        <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
-          <div className="absolute top-10 left-10 w-64 h-64 bg-yellow-400 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-10 right-10 w-64 h-64 bg-blue-500 rounded-full blur-3xl"></div>
+      {/* HERO */}
+      <section className="relative py-24 px-5 md:px-16 bg-gradient-to-br from-[#0f172a] via-[#111827] to-[#1e293b] text-white overflow-hidden">
+
+        {/* Background Shapes */}
+        <div className="absolute inset-0 overflow-hidden opacity-30">
+          <div className="absolute top-0 left-0 w-72 h-72 bg-violet-600 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-0 right-0 w-80 h-80 bg-cyan-500 rounded-full blur-3xl"></div>
         </div>
 
-        <div className="max-w-5xl mx-auto text-center relative z-10">
-          <span className="inline-block px-4 py-1.5 mb-6 text-sm font-medium tracking-wider uppercase bg-yellow-400/20 border border-yellow-300/30 rounded-full text-yellow-200">
-            Online Tuition Center
-          </span>
+        <div className="max-w-6xl mx-auto relative z-10">
 
-          <h1 className="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight">
-            Emmie's <span className="text-yellow-400">Tuition Center</span>
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/10 text-sm font-medium mb-8 backdrop-blur-md">
+            <Brain size={18} />
+            AI & Emerging Technologies
+          </div>
+
+          <h1 className="text-4xl md:text-7xl font-black leading-tight tracking-tight max-w-5xl">
+            About <span className="text-violet-400">Ascendia AI</span>
           </h1>
 
-          <p className="text-lg md:text-xl opacity-90 max-w-3xl mx-auto leading-relaxed">
-            Customized online learning experience with dedicated one-to-one
-            guidance for students from Class 1 to 12 across CBSE, ICSE, IB,
-            IGCSE, and State syllabus.
+          <p className="mt-8 text-lg md:text-xl text-slate-300 max-w-4xl leading-relaxed">
+            Ascendia AI, formerly known as Rectoways InfoSolutions (Pvt) Ltd,
+            was established in 2013 with a vision to deliver excellence in
+            technology education, software training, internships, and
+            professional skill development.
           </p>
 
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
+          <div className="mt-10 flex flex-wrap gap-4">
+
             <a
               href={whatsappUrl}
-              className="flex items-center gap-2 bg-green-600 hover:bg-green-700 transition-all px-8 py-3 rounded-full font-bold shadow-lg"
+              className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 transition-all px-8 py-4 rounded-2xl font-bold shadow-xl"
             >
-              <MessageCircle size={20} /> Join Now
+              <MdWhatsapp size={22} />
+              Contact Us
             </a>
 
             <a
-              href={instagramUrl}
-              className="flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md transition-all px-8 py-3 rounded-full font-bold border border-white/10"
+              href="/courses"
+              className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/10 backdrop-blur-md transition-all px-8 py-4 rounded-2xl font-bold"
             >
-              <Instagram size={20} /> Follow Updates
+              Explore Programs
             </a>
+
           </div>
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-6 py-24 px-5 md:px-16">
+      <div className="max-w-7xl mx-auto px-5 md:px-16 py-24">
 
-        {/* ABOUT SECTION */}
-        <div className="grid lg:grid-cols-2 gap-12 items-center mb-32">
+        {/* STORY SECTION */}
+        <div className="grid lg:grid-cols-2 gap-14 items-center mb-32">
+
           <div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              Why <span className="text-yellow-500">Emmie's</span> Stands Out
+            <div className="inline-flex items-center gap-2 text-violet-600 font-semibold mb-5">
+              <Rocket size={18} />
+              Our Journey
+            </div>
+
+            <h2 className="text-4xl md:text-5xl font-black leading-tight mb-8">
+              Building Future-Ready
+              <span className="text-violet-600"> Technology Talent</span>
             </h2>
 
             <p className="text-slate-600 text-lg leading-relaxed mb-6">
-              At Emmie's Tuition Center, we focus on personalized learning,
-              concept clarity, and academic confidence. Every student receives
-              individual attention with flexible learning support from expert
-              teachers.
+              Since 2013, our organization has empowered students and
+              professionals through industry-oriented software training,
+              internship programs, and academic project mentoring.
+            </p>
+
+            <p className="text-slate-600 text-lg leading-relaxed mb-8">
+              As technology rapidly evolves, we transformed into Ascendia AI
+              with a strategic focus on Artificial Intelligence, automation,
+              and emerging digital technologies.
             </p>
 
             <div className="space-y-4">
               {[
-                "One-to-One Personalized Classes",
-                "Expert Teaching Staff",
-                "Flexible Learning Schedule",
-                "Affordable Fee Structure",
-                "Dedicated Academic Guidance"
+                "Industry-Aligned AI Training",
+                "Hands-On Practical Learning",
+                "Professional Internship Programs",
+                "Academic Project Mentoring",
+                "Future-Focused Skill Development",
               ].map((item, i) => (
                 <div
                   key={i}
-                  className="flex items-center gap-3 font-medium text-slate-700"
+                  className="flex items-center gap-3 text-slate-700 font-medium"
                 >
-                  <CheckCircle2 className="text-yellow-500" size={20} />
+                  <CheckCircle2
+                    className="text-violet-600"
+                    size={20}
+                  />
                   {item}
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="bg-white p-8 rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100">
-            <div className="grid grid-cols-2 gap-4">
+          {/* RIGHT STATS */}
+          <div className="grid grid-cols-2 gap-5">
 
-              <div className="p-6 bg-yellow-50 rounded-2xl text-center">
-                <BookOpen className="mx-auto mb-2 text-yellow-600" />
-                <div className="font-bold text-2xl">1 - 12</div>
-                <div className="text-xs uppercase text-slate-500">
-                  Classes Covered
-                </div>
-              </div>
-
-              <div className="p-6 bg-blue-50 rounded-2xl text-center">
-                <GraduationCap className="mx-auto mb-2 text-blue-600" />
-                <div className="font-bold text-2xl">5+</div>
-                <div className="text-xs uppercase text-slate-500">
-                  Syllabus Support
-                </div>
-              </div>
-
-              <div className="p-6 bg-slate-50 rounded-2xl text-center col-span-2">
-                <Star className="mx-auto mb-2 text-yellow-500" />
-                <div className="font-bold text-xl text-slate-800 italic">
-                  "Learning with Clarity & Confidence"
-                </div>
+            <div className="bg-white rounded-3xl p-8 shadow-sm border border-slate-100">
+              <GraduationCap className="text-violet-600 mb-4" size={34} />
+              <div className="text-4xl font-black mb-2">2013</div>
+              <div className="text-slate-500 text-sm uppercase tracking-wider">
+                Established
               </div>
             </div>
+
+            <div className="bg-white rounded-3xl p-8 shadow-sm border border-slate-100">
+              <Brain className="text-cyan-600 mb-4" size={34} />
+              <div className="text-4xl font-black mb-2">AI</div>
+              <div className="text-slate-500 text-sm uppercase tracking-wider">
+                Future Technologies
+              </div>
+            </div>
+
+            <div className="bg-white rounded-3xl p-8 shadow-sm border border-slate-100">
+              <Code2 className="text-emerald-600 mb-4" size={34} />
+              <div className="text-4xl font-black mb-2">1000+</div>
+              <div className="text-slate-500 text-sm uppercase tracking-wider">
+                Learners Trained
+              </div>
+            </div>
+
+            <div className="bg-white rounded-3xl p-8 shadow-sm border border-slate-100">
+              <Globe2 className="text-orange-500 mb-4" size={34} />
+              <div className="text-4xl font-black mb-2">Global</div>
+              <div className="text-slate-500 text-sm uppercase tracking-wider">
+                Learning Vision
+              </div>
+            </div>
+
           </div>
         </div>
 
-        {/* COURSES GRID */}
-        <h3 className="text-3xl font-bold text-center mb-12">
-          Our Learning Programs
-        </h3>
+        {/* PROGRAMS */}
+        <div className="mb-28">
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-
-          {[
-            {
-              title: "Primary Classes",
-              desc: "Strong basics for young learners.",
-              list: [
-                "Class 1 - 5",
-                "All Subjects",
-                "Foundation Learning"
-              ],
-              color: "border-t-yellow-500"
-            },
-            {
-              title: "Middle School",
-              desc: "Concept-focused academic guidance.",
-              list: [
-                "Class 6 - 8",
-                "Science & Maths",
-                "Language Support"
-              ],
-              color: "border-t-blue-500"
-            },
-            {
-              title: "High School",
-              desc: "Exam-oriented preparation.",
-              list: [
-                "Class 9 - 12",
-                "Board Exam Preparation",
-                "Advanced Subject Support"
-              ],
-              color: "border-t-emerald-500"
-            },
-            {
-              title: "Syllabus Covered",
-              desc: "Comprehensive syllabus support.",
-              list: [
-                "CBSE",
-                "ICSE",
-                "IB",
-                "IGCSE",
-                "STATE"
-              ],
-              color: "border-t-orange-500"
-            }
-          ].map((course, index) => (
-            <div
-              key={index}
-              className={`bg-white p-8 rounded-2xl shadow-sm border-t-4 ${course.color} hover:shadow-md transition-shadow group`}
-            >
-              <h3 className="text-xl font-bold mb-2 group-hover:text-yellow-600 transition-colors">
-                {course.title}
-              </h3>
-
-              <p className="text-sm text-slate-500 mb-6">
-                {course.desc}
-              </p>
-
-              <ul className="space-y-3">
-                {course.list.map((li, i) => (
-                  <li
-                    key={i}
-                    className="text-sm flex items-center gap-2 text-slate-700"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
-                    {li}
-                  </li>
-                ))}
-              </ul>
+          <div className="text-center mb-14">
+            <div className="inline-flex items-center gap-2 text-violet-600 font-semibold mb-4">
+              <Cpu size={18} />
+              What We Offer
             </div>
-          ))}
-        </div>
 
-        {/* FOOTER */}
-        <div className="mt-32 pt-12 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-8">
+            <h3 className="text-4xl font-black mb-4">
+              Industry-Focused Learning Programs
+            </h3>
 
-          <div>
-            <h4 className="text-2xl font-bold text-slate-900">
-              Emmie's Tuition Center
-            </h4>
-
-            <p className="text-slate-500">
-              Customized learning for better results.
+            <p className="text-slate-500 text-lg max-w-3xl mx-auto">
+              Our programs are carefully designed to match current industry
+              demands and future technology trends.
             </p>
           </div>
 
-          <div className="flex gap-4">
-            <a
-              href={instagramUrl}
-              className="p-3 bg-white rounded-full border border-slate-200 text-pink-600 hover:scale-110 transition-transform shadow-sm"
-              aria-label="Instagram"
-            >
-              <Instagram size={24} />
-            </a>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
 
-            <a
-              href={whatsappUrl}
-              className="p-3 bg-white rounded-full border border-slate-200 text-green-600 hover:scale-110 transition-transform shadow-sm"
-              aria-label="WhatsApp"
-            >
-              <MdWhatsapp size={24} />
-            </a>
+            {[
+              {
+                title: "Artificial Intelligence",
+                desc: "AI tools, automation, prompt engineering, and modern AI workflows.",
+                icon: Brain,
+              },
+              {
+                title: "Software Development",
+                desc: "Practical coding and real-world development training.",
+                icon: Code2,
+              },
+              {
+                title: "Internships",
+                desc: "Professional internship experiences with mentorship support.",
+                icon: Briefcase,
+              },
+              {
+                title: "Academic Projects",
+                desc: "Guidance for innovative academic and final-year projects.",
+                icon: Rocket,
+              },
+            ].map((item, index) => (
+              <div
+                key={index}
+                className="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:-translate-y-1 transition-all duration-300"
+              >
+                <item.icon
+                  className="text-violet-600 mb-5"
+                  size={34}
+                />
+
+                <h4 className="text-xl font-bold mb-3">
+                  {item.title}
+                </h4>
+
+                <p className="text-slate-500 leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+
           </div>
         </div>
+
+        {/* FOOTER CTA */}
+        <div className="relative overflow-hidden rounded-[40px] bg-gradient-to-r from-violet-600 to-indigo-600 p-10 md:p-16 text-white">
+
+          <div className="absolute top-0 right-0 w-72 h-72 bg-white/10 rounded-full blur-3xl"></div>
+
+          <div className="relative z-10 max-w-4xl">
+            <h3 className="text-4xl md:text-5xl font-black leading-tight mb-6">
+              Ready to Build Your Future in AI?
+            </h3>
+
+            <p className="text-lg text-violet-100 mb-8 max-w-2xl">
+              Join Ascendia AI and gain practical, industry-ready skills in
+              Artificial Intelligence and emerging technologies.
+            </p>
+
+            <div className="flex flex-wrap gap-4">
+
+              <a
+                href={whatsappUrl}
+                className="inline-flex items-center gap-2 bg-white text-violet-700 hover:bg-slate-100 transition-all px-8 py-4 rounded-2xl font-bold"
+              >
+                <MdWhatsapp size={22} />
+                Connect With Us
+              </a>
+
+              <a
+                href="/courses"
+                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 transition-all px-8 py-4 rounded-2xl font-bold"
+              >
+                View Programs
+              </a>
+
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   );

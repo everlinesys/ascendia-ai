@@ -3,6 +3,14 @@ import { getUser } from "../../shared/auth";
 import { useBranding } from "../../shared/hooks/useBranding";
 import themes from "../../config/themes.json";
 
+import AOS from "aos";
+import "aos/dist/aos.css";
+
+AOS.init({
+  duration: 800,
+  once: true,
+});
+
 export default function PublicHeader() {
   const user = getUser();
   const brand = useBranding();

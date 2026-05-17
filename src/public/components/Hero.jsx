@@ -1,19 +1,10 @@
 import { MdWhatsapp } from "react-icons/md";
 import { useBranding } from "../../shared/hooks/useBranding";
 import { useState } from "react";
+
 export default function Hero() {
   const brand = useBranding();
-  const initials =
-    brand.name
-      ?.replace(/[^A-Za-z ]/g, "")
-      .split(" ")
-      .filter(Boolean)
-      .map(w => w[0].toUpperCase())
-      .slice(0, 2) || ["A", "U"];
-
-  const avatarLetters = [...initials, ...initials].slice(0, 4);
   const [open, setOpen] = useState(true);
-
   const whatsappNumber = brand.contact?.whatsapp;
 
   const openWhatsApp = () => {
@@ -26,41 +17,36 @@ export default function Hero() {
 
   return (
     <section className={`${brand.theme.layout.container} relative overflow-hidden`}>
-
-      {/* Decorative Background Elements (Leave As Design Layer) */}
-      {/* <div className="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full blur-3xl opacity-30"
-        style={{ backgroundColor: brand.colors.primary }}
-      ></div>
-
-      <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-64 h-64 rounded-full blur-3xl opacity-20"
-        style={{ backgroundColor: brand.colors.primary }}
-      ></div> */}
-
-      <div className="relative z-10 grid md:grid-cols-2 gap-12 items-center p-8 md:p-16">
-
-        {/* LEFT */}
-        <div className="space-y-6 text-center md:text-left">
-
-          {/* Image top mobile only */}
-          <div className="relative md:hidden md:block group ">
-
-            {brand.hero.image ? (
+      <div className="relative z-10 grid md:grid-cols-2 gap-8 md:gap-12 items-center p-6 md:p-16">
+        
+        {/* LEFT COLUMN: CONTENT */}
+        <div className="space-y-6 text-center md:text-left" data-aos="fade-right">
+          
+          {/* Top Image Stack (Mobile Only) */}
+          <div className="relative block md:hidden max-w-[280px] mx-auto aspect-[4/5] mb-6">
+            <div 
+              className={`absolute inset-0 transform translate-x-3 translate-y-3 opacity-20 ${brand.theme.shape?.radius || "rounded-2xl"}`}
+              style={{ backgroundColor: brand.colors.primary }}
+            />
+            {brand.hero?.image ? (
               <img
                 src={brand.hero.image}
                 alt={brand.siteName}
-                className={`relative z-10 ${brand.theme.shape?.radius || ""}  object-cover aspect-[4/5] w-full `}
+                className={`relative z-10 w-full h-full object-cover shadow-md ${brand.theme.shape?.radius || "rounded-2xl"}`}
               />
             ) : (
-              <div className={`relative z-10 ${brand.theme.layout.panel} aspect-[4/3] w-full flex items-center justify-center`}>
-                <div className="text-white/10 font-black text-8xl uppercase -rotate-12 select-none tracking-tighter">
-                  Learn
-                </div>
+              <div className={`relative z-10 w-full h-full ${brand.theme.layout.panel} flex items-center justify-center ${brand.theme.shape?.radius || "rounded-2xl"}`}>
+                <span className="text-white/20 font-black text-4xl uppercase -rotate-12 select-none">Learn</span>
               </div>
             )}
-
           </div>
-          {/* Badge */}
-          <div className={`inline-flex items-center gap-2 px-3 py-1 ${brand.theme.layout.panel} ${brand.theme.shape?.radius || ""}`}>
+
+          {/* Live Badge */}
+          <div 
+            className={`inline-flex items-center gap-2 px-3 py-1.5 ${brand.theme.layout.panel} ${brand.theme.shape?.radius || ""}`}
+            data-aos="fade-down"
+            data-aos-delay="100"
+          >
             <span className="relative flex h-2 w-2">
               <span
                 className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
@@ -71,35 +57,29 @@ export default function Hero() {
                 style={{ backgroundColor: brand.colors.accent }}
               />
             </span>
-
-            <span className={`text-[10px] uppercase tracking-widest ${brand.theme.text?.label || ""}`}>
+            <span className={`text-[10px] uppercase tracking-widest font-semibold ${brand.theme.text?.label || ""}`}>
               Live Learning Portal
             </span>
           </div>
 
-          {/* Title */}
-          <h1
-            className="text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight"
-          // style={{ color: brand.colors.primary }}
-          >
+          {/* Heading */}
+          <h1 className="text-3xl md:text-5xl font-extrabold leading-[1.1] tracking-tight">
             {brand.hero?.title || "Welcome to eLearn"}
           </h1>
 
-          {/* Subtitle */}
-          <p className={`${brand.theme.text?.body || ""} opacity-80 max-w-lg text-xl md:text-xl`}>
+          {/* Subtitle (Hidden on Desktop/Tablet breakout, purely responsive) */}
+          <p className={`hidden md:block opacity-80 max-w-lg text-lg md:text-xl ${brand.theme.text?.body || ""}`}>
             {brand.hero?.subtitle || "Practical courses for real growth."}
           </p>
 
-          {/* CTA Row */}
-          <div className="flex flex-col sm:flex-row items-center gap-4 pt-4">
-
-            {/* Button */}
+          {/* CTA Row with primary and new contact sub-button */}
+          <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4 pt-2">
             <a
               href="#courses"
-              className={`group inline-flex items-center justify-center px-8 py-4 font-black text-sm tracking-wide transition-all duration-300 active:scale-95 ${brand.theme.button.primary} ${brand.theme.shape?.radius || ""}`}
-              style={{ background: brand.colors.primary,  color: "white" }}
+              className={`group w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 font-black text-sm tracking-wide transition-all duration-300 active:scale-95 shadow-lg ${brand.theme.button.primary} ${brand.theme.shape?.radius || ""}`}
+              style={{ background: brand.colors.primary, color: "white" }}
             >
-              <span className="flex items-center gap-2" >
+              <span className="flex items-center gap-2">
                 Browse Courses
                 <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -107,120 +87,73 @@ export default function Hero() {
               </span>
             </a>
 
-            {/* Avatars */}
-            <div className="flex -space-x-3 overflow-hidden">
-              {/* {avatarLetters.map((letter, i) => (
-                <div
-                  key={i}
-                  className="inline-flex h-8 w-8 rounded-full border border-black/20 items-center justify-center text-[11px] font-black"
-                  style={{
-                    backgroundColor: brand.colors.primary,
-                    color: brand.colors.accent,
-                  }}
-                >
-                  {letter}
-                </div>
-              ))} */}
+            <a
+              href="/contact"
+              className={`w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 font-bold text-sm tracking-wide transition-all duration-200 border-2 border-transparent hover:opacity-80 active:scale-95 ${brand.theme.shape?.radius || ""}`}
+              style={{ color: brand.colors.primary }}
+            >
+              Contact Us
+            </a>
+          </div>
 
-              {/* {[1, 2, 3, 4].map((num, i) => (
-                <div
-                  key={i}
-                  className="inline-flex h-8 w-8 rounded-full border border-black/20 items-center justify-center overflow-hidden"
-                  style={{
-                    backgroundColor: brand.colors.primary,
-                  }}
-                >
-                  <img
-                    src={`/icns/${num}.ico`}
-                    alt={`icon-${num}`}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              ))} */}
-
-              <div className="pl-5 pt-3 text-xs font-bold opacity-70 uppercase tracking-tighter">
-                {brand.students} Students
-              </div>
-            </div>
-
+          {/* Student Count */}
+          <div className="text-xs font-bold opacity-60 uppercase tracking-wider">
+            {brand.students} Students Enrolled
           </div>
         </div>
 
-        {/* RIGHT IMAGE */}
-        <div className="relative hidden md:block group">
-
-          {/* <div className={`absolute inset-0 ${brand.theme.layout.panel} rotate-3 transition-transform group-hover:rotate-6`} /> */}
-
+        {/* RIGHT COLUMN: IMAGE (Desktop Only) */}
+        <div className="relative hidden md:block group max-w-md mx-auto w-full" data-aos="fade-left">
+          {/* Styled Shape Background Layer */}
+          <div 
+            className={`absolute inset-0 transform translate-x-4 translate-y-4 transition-transform group-hover:translate-x-6 group-hover:translate-y-6 ${brand.theme.shape?.radius || "rounded-3xl"}`}
+            style={{ backgroundColor: brand.colors.primary, opacity: 0.15 }}
+          />
+          
           {brand.hero?.image ? (
             <img
               src={brand.hero.image}
-              alt="Learning"
-              className={`relative z-10 ${brand.theme.shape?.radius || ""}  object-cover aspect-[4/5] w-full `}
+              alt="Learning Desktop"
+              className={`relative z-10 object-cover aspect-[4/5] w-full shadow-xl transition-transform duration-300 group-hover:-translate-y-1 ${brand.theme.shape?.radius || "rounded-3xl"}`}
             />
           ) : (
-            <div className={`relative z-10 ${brand.theme.layout.panel} aspect-[4/3] w-full flex items-center justify-center`}>
-              <div className="text-white/10 font-black text-8xl uppercase -rotate-12 select-none tracking-tighter">
+            <div className={`relative z-10 aspect-[4/3] w-full flex items-center justify-center ${brand.theme.layout.panel} ${brand.theme.shape?.radius || "rounded-3xl"}`}>
+              <div className="text-white/10 font-black text-7xl uppercase -rotate-12 select-none tracking-tighter">
                 Learn
               </div>
             </div>
           )}
-
         </div>
 
       </div>
-      <div className="fixed bottom-6 right-6 z-50">
 
-        {/* Expanded Chat Box */}
+      {/* WHATSAPP CONTAINER (Kept exactly as it was) */}
+      <div className="fixed bottom-6 right-6 z-50">
         {open && (
-          <div
-            className="w-72 rounded-2xl shadow-2xl overflow-hidden mb-3"
-            style={{ backgroundColor: "white" }}
-          >
-            {/* Header */}
+          <div className="w-72 rounded-2xl shadow-2xl overflow-hidden mb-3" style={{ backgroundColor: "white" }}>
             <div className="px-4 py-3 text-white font-bold bg-emerald-600 flex justify-between items-center">
               {brand.siteName} Support
-              <button
-                style={{ background: "none" }}
-                onClick={() => setOpen(false)}
-              >
-                ✕
-              </button>
+              <button style={{ background: "none" }} onClick={() => setOpen(false)}>✕</button>
             </div>
-
-            {/* Body */}
             <div className="p-4 text-sm text-gray-700 space-y-2">
               <p className="font-semibold">Hi 👋</p>
-
-              <p>
-                Welcome to <span className="font-semibold">{brand.siteName}</span>.
-              </p>
-
+              <p>Welcome to <span className="font-semibold">{brand.siteName}</span>.</p>
               <p>Have questions about courses or enrollment?</p>
-
-              <p className="text-xs text-gray-500">
-                Our team typically replies instantly on WhatsApp.
-              </p>
+              <p className="text-xs text-gray-500">Our team typically replies instantly on WhatsApp.</p>
             </div>
-
-            {/* Action */}
             <div className="p-3 pt-0">
               <button
                 onClick={openWhatsApp}
                 className="w-full py-3 text-white font-semibold transition"
-                style={{
-                  background: "rgb(5 150 105)",
-                  borderRadius: "50px",
-                }}
+                style={{ background: "rgb(5 150 105)", borderRadius: "50px" }}
               >
                 <MdWhatsapp className="inline mr-2" size={20} />
                 Chat on WhatsApp
               </button>
             </div>
           </div>
-
         )}
 
-        {/* Floating Button */}
         {!open && (
           <button
             onClick={() => setOpen(!open)}
@@ -230,11 +163,7 @@ export default function Hero() {
             <MdWhatsapp size={28} />
           </button>
         )}
-
-
-
       </div>
     </section>
-
   );
 }

@@ -6,8 +6,10 @@ export default function Contact() {
   const primary = branding?.primaryColor || "#1e3a8a";
   const accent = branding?.colors?.accent || "#111827";
 
-  // WhatsApp link formatter
-  const whatsappLink = `https://wa.me/${branding.contact.whatsapp?.replace("+", "")}`;
+  const whatsappLink = `https://wa.me/${branding.contact.whatsapp?.replace(
+    "+",
+    ""
+  )}`;
 
   return (
     <div
@@ -22,6 +24,7 @@ export default function Contact() {
         >
           Contact {branding.siteName}
         </h1>
+
         <p className="text-gray-600">
           We’d love to hear from you.
         </p>
@@ -30,42 +33,82 @@ export default function Contact() {
       <div className="grid md:grid-cols-2 gap-8 text-black">
 
         {/* CONTACT INFO */}
-        <div className="space-y-4 bg-white border rounded-xl p-6 shadow-sm">
-          <h2
-            className="text-lg font-semibold"
-            style={{ color: primary }}
-          >
-            Contact Info
-          </h2>
+        <div className="space-y-6 bg-white border rounded-2xl p-6 shadow-sm">
 
-          <p>
-            <span className="font-medium">Email:</span>{" "}
-            {branding.contact.email}
-          </p>
+          <div>
+            <h2
+              className="text-lg font-semibold mb-4"
+              style={{ color: primary }}
+            >
+              Contact Info
+            </h2>
 
-          <p>
-            <span className="font-medium">Phone:</span>{" "}
-            {branding.contact.phone}
-          </p>
+            <div className="space-y-3 text-sm md:text-base">
+              <p>
+                <span className="font-semibold">Email:</span>{" "}
+                {branding.contact.email}
+              </p>
 
-          <p>
-            <span className="font-medium">Address:</span>{" "}
-            {branding.contact.address}
-          </p>
+              <p>
+                <span className="font-semibold">Phone 1:</span>{" "}
+                {branding.contact.phone}
+              </p>
+
+              <p>
+                <span className="font-semibold">Phone 2:</span>{" "}
+                {branding.contact.secondaryPhone}
+              </p>
+            </div>
+          </div>
+
+          {/* INDIA ADDRESS */}
+          <div>
+            <h3
+              className="font-semibold mb-2"
+              style={{ color: primary }}
+            >
+              India Office
+            </h3>
+
+            <div className="space-y-1 text-gray-700">
+              {branding.contact.address.india.map((line, idx) => (
+                <p key={idx}>{line}</p>
+              ))}
+            </div>
+          </div>
+
+          {/* SLOVAKIA ADDRESS */}
+          <div>
+            <h3
+              className="font-semibold mb-2"
+              style={{ color: primary }}
+            >
+              Slovakia Office
+            </h3>
+
+            <div className="space-y-1 text-gray-700">
+              {branding.contact.address.slovakia.map((line, idx) => (
+                <p key={idx}>{line}</p>
+              ))}
+            </div>
+          </div>
 
           <a
             href={whatsappLink}
             target="_blank"
             rel="noreferrer"
-            className="inline-block mt-4 px-5 py-2 rounded-lg text-sm font-medium"
-            style={{ backgroundColor: "#25D366", color: "white" }}
+            className="inline-block mt-2 px-5 py-3 rounded-xl text-sm font-semibold transition hover:opacity-90"
+            style={{
+              backgroundColor: "#25D366",
+              color: "white",
+            }}
           >
             Chat on WhatsApp
           </a>
         </div>
 
         {/* CONTACT FORM */}
-        <div className="bg-white border rounded-xl p-6 space-y-4 shadow-sm">
+        <div className="bg-white border rounded-2xl p-6 space-y-4 shadow-sm">
           <h2
             className="text-lg font-semibold"
             style={{ color: primary }}
@@ -76,24 +119,27 @@ export default function Contact() {
           <input
             type="text"
             placeholder="Your Name"
-            className="w-full border rounded-lg p-2 focus:outline-none"
+            className="w-full border rounded-xl p-3 focus:outline-none focus:ring-2"
           />
 
           <input
             type="email"
             placeholder="Your Email"
-            className="w-full border rounded-lg p-2 focus:outline-none"
+            className="w-full border rounded-xl p-3 focus:outline-none focus:ring-2"
           />
 
           <textarea
             placeholder="Your Message"
-            rows={4}
-            className="w-full border rounded-lg p-2 focus:outline-none"
+            rows={5}
+            className="w-full border rounded-xl p-3 focus:outline-none focus:ring-2"
           />
 
           <button
-            className="w-full py-2 rounded-lg font-semibold"
-            style={{ backgroundColor: primary, color: "white" }}
+            className="w-full py-3 rounded-xl font-semibold transition hover:opacity-90"
+            style={{
+              backgroundColor: primary,
+              color: "white",
+            }}
           >
             Send Message
           </button>

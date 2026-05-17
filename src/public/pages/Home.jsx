@@ -8,6 +8,7 @@ import FeaturedCoursesStrip from "../components/CourseStrip";
 import Team from "../components/Team";
 import MissionVision from "../components/MissionVision";
 import AboutUs from "../components/AboutUs";
+import AddMoreSections from "../components/AddMoreSections";
 
 
 export default function Home() {
@@ -17,10 +18,11 @@ export default function Home() {
       <PreviewVideo />
 
       <FeaturedCoursesStrip />
+      <AddMoreSections/>
       {/* <MissionVision /> */}
       {/* <AboutUs /> */}
-      <Testimonials />
-      <Enroll />
+      {/* <Testimonials /> */}
+      {/* <Enroll /> */}
       <CTASection />
     </div>
   );
